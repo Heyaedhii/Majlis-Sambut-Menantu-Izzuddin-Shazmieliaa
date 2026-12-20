@@ -20,11 +20,9 @@ interface CountdownState {
   isPast: boolean;
 }
 
-const WEDDING_DATE_ISO = '2027-03-20T11:00:00+08:00';
-const MAPS_URL =
-  'https://maps.google.com/?q=160+Kampung+Surau+Haji+Daud,+21070+Kuala+Terengganu,+Terengganu';
-const VENUE_ADDRESS =
-  '160 Kampung Surau Haji Daud, 21070 Kuala Terengganu, Terengganu';
+const WEDDING_DATE_ISO = '2027-03-13T11:00:00+08:00';
+const MAPS_URL = 'https://maps.app.goo.gl/9B2LM7TwtQT1gRxw8';
+const VENUE_ADDRESS = 'No.7 Kampung Gemuroh Tepoh, 21060 Kuala Terengganu';
 
 interface ContactPerson {
   label: string;
@@ -34,14 +32,14 @@ interface ContactPerson {
 
 const INVITATION_CONTACTS: ContactPerson[] = [
   {
-    label: '014-8408441 (Jalil)',
-    phoneHref: '+60148408441',
-    whatsappNumber: '60148408441',
+    label: '018-6645257 (Jijo)',
+    phoneHref: '+60186645257',
+    whatsappNumber: '60186645257',
   },
   {
-    label: '011-14951120 (Kakha)',
-    phoneHref: '+601114951120',
-    whatsappNumber: '601114951120',
+    label: '014-6437979 (Pjey)',
+    phoneHref: '+60146437979',
+    whatsappNumber: '60146437979',
   },
 ];
 
@@ -229,13 +227,13 @@ export default function App() {
       'VERSION:2.0',
       'PRODID:-//Raikan Cinta//Izzuddin & Shazmieliaa//MS',
       'BEGIN:VEVENT',
-      'UID:izzuddin-shazmieliaa-20270320@raikancinta',
+      'UID:izzuddin-shazmieliaa-20270313@raikancinta',
       'DTSTAMP:20261214T000000Z',
-      'DTSTART:20270320T030000Z',
-      'DTEND:20270320T080000Z',
+      'DTSTART:20270313T030000Z',
+      'DTEND:20270313T080000Z',
       'SUMMARY:Majlis Perkahwinan Izzuddin & Shazmieliaa',
       `LOCATION:${VENUE_ADDRESS}`,
-      'DESCRIPTION:Raikan Cinta Izzuddin & Shazmieliaa di 160 Kampung Surau Haji Daud.',
+      'DESCRIPTION:Raikan Cinta Izzuddin & Shazmieliaa di No.7 Kampung Gemuroh Tepoh, 21060 Kuala Terengganu.',
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
@@ -246,7 +244,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Izzuddin-Shazmieliaa-20Mac2027.ics';
+    link.download = 'Izzuddin-Shazmieliaa-13Mac2027.ics';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -297,7 +295,7 @@ export default function App() {
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-sm sm:text-base tracking-[0.28em] uppercase font-medium text-[#516337] mb-7"
             >
-              Raikan Cinta
+              WALIMATUL URUS
             </motion.p>
 
             <motion.h1
@@ -306,11 +304,11 @@ export default function App() {
               transition={{ duration: 0.85, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="font-script text-[49px] leading-[50px] text-[#516337] font-normal animate-script-glow"
             >
-              Izzuddin
+              Shazmieliaa
               <span className="block text-[2.25rem] sm:text-[2.6rem] leading-[43px] my-1 font-serif-editorial italic">
                 &amp;
               </span>
-              Shazmieliaa
+              Izzuddin
             </motion.h1>
 
             {/* Date Lockup matching reference card */}
@@ -328,7 +326,7 @@ export default function App() {
                   Sabtu
                 </div>
                 <span className="font-['Libre_Baskerville',serif] text-[2.75rem] sm:text-[3.2rem] font-semibold leading-none text-[#516337] tabular-nums-clean px-1">
-                  20
+                  13
                 </span>
                 <div className="border-y border-[#516337]/60 py-1.5 text-xs sm:text-sm tracking-[0.16em] uppercase font-medium font-['Libre_Baskerville',serif]">
                   11 pagi
@@ -399,9 +397,9 @@ export default function App() {
               </p>
 
               <div className="font-['Libre_Baskerville',serif] text-[13px] sm:text-[15px] tracking-[0.12em] uppercase font-semibold text-[#516337] leading-relaxed mb-5">
-                <p>Mazlan bin Ismail</p>
+                <p>Ab Wahab bin Hitam</p>
                 <p className="text-xs my-0.5 font-normal">&amp;</p>
-                <p>Rohaya binti A Rahman</p>
+                <p>Keluarga</p>
               </div>
 
               <div className="text-[14px] sm:text-[16px] text-[#516337] leading-relaxed max-w-md mx-auto mb-6 space-y-1">
@@ -409,7 +407,7 @@ export default function App() {
                   Dengan penuh kesyukuran ke hadrat Ilahi, kami menjemput
                   Dato&apos;/Datin/Tuan/Puan/Encik/Cik
                 </p>
-                <p>ke majlis perkahwinan putera kami</p>
+                <p>ke majlis perkahwinan puteri kami</p>
               </div>
 
               <motion.h1
@@ -418,11 +416,11 @@ export default function App() {
                 transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
                 className="font-script text-[2rem] sm:text-[2.5rem] font-normal text-[#516337] leading-[1.25]"
               >
-                Muhammad Izzuddin bin Mazlan
+                Nurul Shazmieliaa binti Ab Wahab
                 <span className="block font-serif-editorial italic text-[15px] sm:text-[17px] text-[#687752] my-1.5">
                   dengan pilihan hatinya
                 </span>
-                Nurul Shazmieliaa binti Ab Wahab
+                Muhammad Izzuddin bin Mazlan
               </motion.h1>
             </div>
 
@@ -434,7 +432,7 @@ export default function App() {
                   Sabtu
                 </p>
                 <p className="font-['Libre_Baskerville',serif] text-[13px] sm:text-sm tracking-[0.04em] text-[#516337] mt-1 tabular-nums-clean whitespace-nowrap">
-                  20 Mac 2027
+                  13 Mac 2027
                 </p>
               </div>
 
@@ -522,7 +520,7 @@ export default function App() {
                     {qrDataUrl ? (
                       <img
                         src={qrDataUrl}
-                        alt="Kod QR Lokasi 160 Kampung Surau Haji Daud"
+                        alt="Kod QR Lokasi No.7 Kampung Gemuroh Tepoh"
                         className="w-24 h-24 sm:w-28 sm:h-28 block"
                       />
                     ) : (
@@ -542,9 +540,9 @@ export default function App() {
                     Lokasi Majlis
                   </p>
                   <p className="text-[14px] sm:text-[15.5px] text-[#516337] leading-relaxed">
-                    160 Kampung Surau Haji Daud,
+                    No.7 Kampung Gemuroh Tepoh,
                     <br />
-                    21070 Kuala Terengganu, Terengganu
+                    21060 Kuala Terengganu
                   </p>
                 </div>
               </div>
@@ -639,7 +637,7 @@ export default function App() {
 
           <footer className="mt-8 pt-2 text-center text-xs tracking-[0.18em] uppercase text-[#687752]">
             <FloralDivider className="mb-4" />
-            Izzuddin &amp; Shazmieliaa
+            Shazmieliaa &amp; Izzuddin
           </footer>
         </motion.main>
       )}
