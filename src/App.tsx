@@ -119,36 +119,57 @@ export default function App() {
   const [countdown, setCountdown] = useState<CountdownState>(getCountdown);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userPausedRef = useRef(false);
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    const tryPlay = () => {
-      if (userPausedRef.current || !audio.paused) return;
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+    audio.currentTime = 0;
+
+    const cleanupListeners = () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('pointerup', handleFirstInteraction);
+      window.removeEventListener('click', handleFirstInteraction);
+      window.removeEventListener('touchstart', handleFirstInteraction);
+      window.removeEventListener('touchend', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+      audio.removeEventListener('canplay', tryPlay);
     };
 
-    tryPlay();
+    const tryPlay = () => {
+      if (userPausedRef.current || !audio.paused) return;
+      if (!hasStartedRef.current) {
+        try {
+          audio.currentTime = 0;
+        } catch {
+          // Ignore seek errors before metadata is loaded
+        }
+      }
+      audio
+        .play()
+        .then(() => {
+          hasStartedRef.current = true;
+          setIsPlaying(true);
+          cleanupListeners();
+        })
+        .catch(() => setIsPlaying(false));
+    };
 
     const handleFirstInteraction = (e: Event) => {
       const target = e.target as HTMLElement | null;
       if (target?.closest('[data-music-toggle="true"]')) return;
       tryPlay();
-      if (!audio.paused) {
-        cleanupListeners();
-      }
     };
 
-    const cleanupListeners = () => {
-      window.removeEventListener('pointerdown', handleFirstInteraction);
-      window.removeEventListener('keydown', handleFirstInteraction);
-    };
+    tryPlay();
+    audio.addEventListener('canplay', tryPlay);
 
-    window.addEventListener('pointerdown', handleFirstInteraction);
+    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+    window.addEventListener('pointerup', handleFirstInteraction, { passive: true });
+    window.addEventListener('click', handleFirstInteraction, { passive: true });
+    window.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+    window.addEventListener('touchend', handleFirstInteraction, { passive: true });
     window.addEventListener('keydown', handleFirstInteraction);
 
     return () => {
@@ -188,9 +209,19 @@ export default function App() {
     setIsOpen(true);
     const audio = audioRef.current;
     if (audio && !userPausedRef.current && audio.paused) {
+      if (!hasStartedRef.current) {
+        try {
+          audio.currentTime = 0;
+        } catch {
+          // Ignore seek errors before metadata is loaded
+        }
+      }
       audio
         .play()
-        .then(() => setIsPlaying(true))
+        .then(() => {
+          hasStartedRef.current = true;
+          setIsPlaying(true);
+        })
         .catch(() => setIsPlaying(false));
     }
   };
@@ -204,9 +235,19 @@ export default function App() {
       setIsPlaying(false);
     } else {
       userPausedRef.current = false;
+      if (!hasStartedRef.current) {
+        try {
+          audio.currentTime = 0;
+        } catch {
+          // Ignore seek errors before metadata is loaded
+        }
+      }
       audio
         .play()
-        .then(() => setIsPlaying(true))
+        .then(() => {
+          hasStartedRef.current = true;
+          setIsPlaying(true);
+        })
         .catch(() => setIsPlaying(false));
     }
   };
@@ -256,17 +297,17 @@ export default function App() {
     <div className="min-h-screen bg-[#ffefdd] text-[#516337] relative selection:bg-[#516337]/15">
       <audio
         ref={audioRef}
+        src="/assets/aistudio/thousand-years.mp3"
         autoPlay
         loop
+        playsInline
         preload="auto"
-        onPlay={() => setIsPlaying(true)}
+        onPlay={() => {
+          hasStartedRef.current = true;
+          setIsPlaying(true);
+        }}
         onPause={() => setIsPlaying(false)}
-      >
-        <source
-          src="/assets/aistudio/thousand-years.mp3"
-          type="audio/mpeg"
-        />
-      </audio>
+      />
 
       <FloatingPetals />
       {!isOpen && <FloralFrame />}
@@ -381,6 +422,15 @@ export default function App() {
 
             {/* Top Invitation Copy */}
             <div className="relative z-30 px-7 sm:px-14 pt-12 sm:pt-16 pb-8 text-center">
+              <motion.p
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="font-['Libre_Baskerville',serif] text-xs sm:text-sm tracking-[0.26em] uppercase font-medium text-[#516337] mb-3"
+              >
+                WALIMATUL URUS
+              </motion.p>
+
               <motion.p
                 dir="rtl"
                 lang="ar"
@@ -500,7 +550,7 @@ export default function App() {
                   <span className="block mt-1.5">
                     <span className="font-semibold">Ketibaan Pengantin:</span>
                     <br />
-                    1:00 Petang
+                    12:00 Tengah Hari
                   </span>
                 </p>
               </div>
